@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>InTheWorld · 世界观察室</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body>
+  <header class="masthead"><div><p class="eyebrow">各自经历，共同世界</p><h1>InTheWorld<span>社区社会实验</span></h1></div><div class="session"><p id="connection" role="status">正在连接观察室…</p><span id="budget">尚未读取模型用量</span></div></header>
+  <section class="toolbar" aria-label="实验控制"><div class="controls"><button id="start" class="primary">让居民进入世界</button><button id="pause">暂停决策</button><button id="resume">继续决策</button><button id="disconnect">居民离线</button><button id="settings-toggle">人数与 API</button></div><p>暂停只停止决策，Minecraft 时间仍在流逝。当前为社区发展模式，居民历史数据库持续保留。</p></section>
+  <section id="settings-panel" class="settings-panel" hidden aria-labelledby="settings-heading">
+    <div class="section-heading"><h2 id="settings-heading">居民与独立 API</h2><span>居民离线后可保存设置，已有经历不会删除。</span></div>
+    <form id="settings-form">
+      <div class="settings-options"><label>分层认知与社会模块<input id="cognition-enabled" type="checkbox" checked></label><label>探索优先<input id="exploration-enabled" type="checkbox" checked></label><label>视野距离（格）<input id="vision-radius" type="number" min="8" max="96" value="48" required></label><label>居民数量<input id="resident-count" type="number" min="1" max="1000" value="10" required></label><label>每人本次调用额度<input id="per-resident-limit" type="number" min="1" value="1000" required></label><label>交换制度<select id="exchange-policy"><option value="voluntary">自愿履约 · 可以失约</option><option value="protected">确认交付后自动履约</option></select></label></div>
+      <p class="settings-help">支持兼容 Chat Completions 的 API。各居民独立并发，不轮流排队；每位居民由认知控制器协调行动；开启分层认知后，对话与反思可在行动期间并行调用，同享该居民额度。留空密钥会保留已有配置，服务器人数上限需容纳居民及玩家。</p>
+      <div id="api-rows" class="api-rows"></div><div class="settings-save"><button class="primary" type="submit" id="save-settings">保存设置</button><span id="settings-status" role="status"></span></div>
+    </form>
+  </section>
+  <p id="community-goal" class="notice"></p>
+  <p id="notice" class="notice" role="status">居民具备基本生存知识，共同发展社区。已有经历持续保留，每人只能读取自己的私人记忆。</p>
+  <main class="laboratory">
+    <aside class="population"><div class="section-heading"><h2>居民</h2><span id="population-count">0 在线</span></div><nav id="residents" aria-label="选择居民"></nav><div class="field-note"><h3>观察，而非指挥</h3><p>共同目标是生存并发展社区，居民自主选择和改变分工。生存常识可用，个人经历持续积累。</p><p>“听说”不等于“做成”。每条方法都保留它的来源。</p></div></aside>
+    <section class="life"><div class="resident-heading"><div><p class="eyebrow">独立的视角</p><h2 id="resident-name">请选择居民</h2></div><span id="resident-status">尚未连接</span></div><div id="vitals" class="vitals"></div><div class="current-thought"><h3>此刻在想</h3><p id="thought">还没有发生第一次思考。</p><span id="action"></span><p id="api-runtime" class="api-runtime"></p></div><div class="section-heading"><h3>个人经历</h3><label class="filter-label">查看<select id="memory-filter"><option value="all">全部经历</option><option value="social">对话与交换</option><option value="discovery">试验与发现</option><option value="reflection">日常与死亡反思</option></select></label></div><div id="memories" class="timeline" aria-live="off"></div></section>
+    <aside class="mind"><div class="tabs" role="tablist" aria-label="个人档案"><button id="tab-knowledge" role="tab" aria-selected="true">知识库</button><button id="tab-relations" role="tab" aria-selected="false">关系</button><button id="tab-senses" role="tab" aria-selected="false">感知</button><button id="tab-plans" role="tab" aria-selected="false">意图与行动</button></div><div id="knowledge" class="mind-panel" role="tabpanel"></div><div id="relations" class="mind-panel" role="tabpanel" hidden></div><div id="senses" class="mind-panel" role="tabpanel" hidden></div><div id="plans" class="mind-panel" role="tabpanel" hidden></div></aside>
+  </main>
+  <section class="society-panel" aria-labelledby="society-heading"><div class="section-heading"><h2 id="society-heading">交互与实际结果</h2><select id="social-filter" aria-label="筛选世界事件"><option value="social">交换与传授</option><option value="application">知识应用与物品使用</option><option value="promises">承诺与判断</option><option value="all">全部执行记录</option></select></div><p class="settings-help">记录交付、成本和后续使用的关联，不把聊天次数当作收益，也不把时间先后当作因果证明。</p><div id="society-metrics" class="society-metrics"></div><div id="social-events" class="social-events"></div></section>
+  <footer>经历留在各自心中，知识在相遇时流动。<span id="updated">等待第一次观测</span></footer>
+</body></html>

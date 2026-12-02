@@ -1,0 +1,76 @@
+{
+  "host": "127.0.0.1",
+  "port": 25565,
+  "minecraftVersion": "1.21.6",
+  "dashboardPort": 4317,
+  "residentNames": [
+    "ITW01",
+    "ITW02",
+    "ITW03",
+    "ITW04",
+    "ITW05"
+  ],
+  "model": "deepseek-flash",
+  "apiUrl": "https://api.deepseek.com/chat/completions",
+  "keyFile": "keys.json",
+  "decisionIntervalMs": 500,
+  "perceptionRadius": 48,
+  "interactionRadius": 4,
+  "initialManual": [
+    "你能感到饥饿、疼痛和生命状态的变化。",
+    "你可以移动、观察、用手破坏够得到的表面，拾取物品，尝试吃或组合携带的物品。",
+    "斧形工具可能让破坏木质表面更快，镐形工具可能让破坏岩石更快；你不知道如何制造它们。",
+    "附近的同类能听到你的话；你可以自行决定信任、交友、保密或提出交换。"
+  ],
+  "residentCount": 5,
+  "maxCallsPerResident": 1000,
+  "residentApis": {
+    "ITW01": {
+      "apiUrl": "https://api.deepseek.com/chat/completions",
+      "model": "deepseek-flash",
+      "keyRef": "ITW01",
+      "inheritKey": true
+    },
+    "ITW02": {
+      "apiUrl": "https://api.deepseek.com/chat/completions",
+      "model": "deepseek-flash",
+      "keyRef": "ITW02",
+      "inheritKey": true
+    },
+    "ITW03": {
+      "apiUrl": "https://api.deepseek.com/chat/completions",
+      "model": "deepseek-flash",
+      "keyRef": "ITW03",
+      "inheritKey": true
+    },
+    "ITW04": {
+      "apiUrl": "https://api.deepseek.com/chat/completions",
+      "model": "deepseek-flash",
+      "keyRef": "ITW04",
+      "inheritKey": true
+    },
+    "ITW05": {
+      "apiUrl": "https://api.deepseek.com/chat/completions",
+      "model": "deepseek-flash",
+      "keyRef": "ITW05",
+      "inheritKey": true
+    }
+  },
+  "credentialsFile": "api-keys.json",
+  "exchangePolicy": "voluntary",
+  "minDecisionGapMs": 1500,
+  "actionTimeoutMs": 20000,
+  "exploration": {
+    "enabled": true,
+    "initialMoves": 6,
+    "stationaryActions": 2,
+    "idleMs": 12000
+  },
+  "hearingRadius": 7,
+  "experimentMode": "sid",
+  "communityGoal": "与同伴在当前世界中持续生存，逐步建立食物供应稳定、基础工具和公共设施可用、能够自主分工与交换的社区。",
+  "observerBroadcast": {
+    "enabled": false,
+    "players": []
+  }
+}
